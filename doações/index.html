@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Doações · Oikos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="doacoes" class="font-corpo text-contorno min-h-screen flex flex-col">
+  <!-- CABEÇALHO E MENU (iguais em todas as páginas) -->
+  <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
+    <div class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4">
+      <a href="../home/index.html" aria-label="Oikos, página inicial" class="shrink-0 block"><img src="img/logo-oikos.webp" alt="Oikos" width="352" height="202" class="h-24 w-auto -my-6 -ml-5 max-w-none"></a>
+      <nav aria-label="Principal" class="hidden lg:flex gap-7 font-titulo tracking-widest"><a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a></nav>
+      <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight">Entrar em Contato</a>
+      <button id="abrir-menu" class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo" aria-expanded="false" aria-controls="menu-movel">Menu</button>
+    </div>
+    <nav id="menu-movel" aria-label="Principal (celular)" class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg">
+      <a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a><a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1">Entrar em Contato</a>
+    </nav>
+  </header>
+  <main class="flex-1">
+
+<section class="max-w-6xl mx-auto px-5 py-12">
+  <h1 class="text-3xl text-roxo">Doações!</h1>
+  <div class="flex flex-wrap justify-between text-xs mb-3"><p>Encontre algo que precisa. Compartilhe o que pode.</p><p class="text-roxo">Perto de você • Selecionar região</p></div>
+  <div class="flex flex-wrap gap-2 mb-10"><button data-filtro="Todas" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Todas</button><button data-filtro="Roupas" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Roupas</button><button data-filtro="Infantil" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Infantil</button><button data-filtro="Material escolar" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Material escolar</button><button data-filtro="Higiene" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Higiene</button><button data-filtro="Brinquedos" aria-pressed="false" class="border border-roxo rounded-lg px-4 py-1 text-xs text-roxo aria-pressed:bg-roxo aria-pressed:text-white">Brinquedos</button><button id="filtrar" class="md:ml-auto bg-lavanda border border-roxo rounded-lg px-6 py-1 text-xs">Filtrar por:</button></div>
+  <div id="cartoes" class="grid sm:grid-cols-2 md:grid-cols-3 gap-8"></div>
+  <div class="barra mt-8" aria-hidden="true"><span style="width:9%"></span></div>
+</section>
+  </main>
+  <!-- RODAPÉ (igual em todas as páginas) -->
+  <footer class="papel-rodape mt-auto pt-16 pb-5">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3">
+        <div class="font-titulo text-roxo">
+          <p class="text-5xl leading-none">oikos</p>
+          <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
+          <nav aria-label="Rodapé" class="mt-3 flex flex-col text-sm tracking-widest text-contorno">
+            <a class="hover:text-lilas" href="../home/index.html">Home</a><a class="hover:text-lilas" href="../cadastro/index.html">Cadastro</a><a class="hover:text-lilas" href="../instruções/index.html">Instruções</a>
+          </nav>
+        </div>
+        <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg">Entrar em Contato</a>
+      </div>
+      <p class="mt-4 text-[11px] text-contorno/80">© 2026 Oikos. todos os direitos reservados. Feito com amor para transformar vidas</p>
+    </div>
+  </footer>
+</body>
+</html>
