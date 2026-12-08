@@ -79,7 +79,7 @@ document.addEventListener('DOMContentLoaded', () => {
     };
     form.onsubmit = e => {
       e.preventDefault();
-      Oikos.aviso(true, ['TUDO CERTO!', 'Sua solicitação foi registrada!', 'Obrigado por querer transformar vidas com a gente.'], 'Acompanhe a sua doação', '../../histórico/index.html');
+      Oikos.aviso(true, ['TUDO CERTO!', 'Sua solicitação foi registrada!', 'Obrigado por querer transformar vidas com a gente.'], 'Acompanhe a sua doação', '../histórico/index.html');
     };
     escolher('Objeto');
 });
