@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Instruções · Oikos</title>
+  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="script.js"></script>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-pagina="instrucoes" class="font-corpo text-contorno">
+  <!-- CABEÇALHO E MENU (iguais em todas as páginas) -->
+  <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
+    <div class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4">
+      <a href="../home/index.html" aria-label="Oikos, página inicial" class="shrink-0 block"><img src="img/logo-oikos.webp" alt="Oikos" width="352" height="202" class="h-24 w-auto -my-6 -ml-5 max-w-none"></a>
+      <nav aria-label="Principal" class="hidden lg:flex gap-7 font-titulo tracking-widest"><a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a></nav>
+      <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight">Entrar em Contato</a>
+      <button id="abrir-menu" class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo" aria-expanded="false" aria-controls="menu-movel">Menu</button>
+    </div>
+    <nav id="menu-movel" aria-label="Principal (celular)" class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg">
+      <a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a><a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1">Entrar em Contato</a>
+    </nav>
+  </header>
+  <main>
+
+<section class="max-w-5xl mx-auto px-5 py-16 grid md:grid-cols-2 gap-8 items-center">
+  <div><h1 class="text-4xl md:text-5xl uppercase leading-relaxed"><span class="block">Doar</span><span class="block pl-14 text-roxo font-bold">não é</span><span class="block pl-24">descartar</span></h1><div class="flex flex-wrap gap-2 mt-4"><a href="../doar/index.html" class="bg-roxo text-white rounded-lg px-6 py-2 text-xs font-semibold shadow-carta">Quero doar ↗</a><a href="../doações/index.html" class="bg-creme border border-contorno rounded-lg px-5 py-2 text-xs font-semibold">Explorar doações</a></div></div>
+  <img src="img/ilustracao-instrucoes.png" alt="Mãos entregando uma caixa de doações" class="w-full max-w-md mx-auto">
+</section>
+<section class="max-w-3xl mx-auto px-5 grid md:grid-cols-2 gap-8 py-8">
+  <div><h2 class="text-3xl text-center mb-4">O que doar</h2><div class="bg-creme rounded-xl shadow-[0_0_10px_rgba(0,0,0,.45)] px-5"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✓</span><div><h3 class="text-lg leading-tight">Móveis pequenos e básicos:</h3><p class="text-xs mt-2">Mesas, cadeiras, prateleiras. Em bom estado e funcionais</p></div></div><hr class="border-current mx-6"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✓</span><div><h3 class="text-lg leading-tight">Eletrodomésticos leves:</h3><p class="text-xs mt-2">Liquidificador, ferros, torradeira. Limpos, sem ferrugem e testados</p></div></div><hr class="border-current mx-6"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✓</span><div><h3 class="text-lg leading-tight">Itens de decoração:</h3><p class="text-xs mt-2">Quadros, vasos, livros. Em bom estado e sem rasuras ou partes quebradas</p></div></div></div></div>
+  <div><h2 class="text-3xl text-center mb-4">O que não doar</h2><div class="bg-orquidea text-white border-2 border-roxo rounded-xl shadow-lg px-5"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✕</span><div><h3 class="text-lg leading-tight">Itens quebrados ou faltando peças:</h3><p class="text-xs mt-2">Com partes trincadas, rasgado ou desgastado</p></div></div><hr class="border-current mx-6"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✕</span><div><h3 class="text-lg leading-tight">Eletrônico obsoleto ou que não funciona:</h3><p class="text-xs mt-2">Monitor de tubo, TV antiga, aparelhos que não ligam</p></div></div><hr class="border-current mx-6"><div class="flex gap-3 py-4"><span class="shrink-0 w-6 h-6 rounded-full border-2 border-current grid place-items-center text-xs">✕</span><div><h3 class="text-lg leading-tight">Muito usado ou danificado:</h3><p class="text-xs mt-2">Com marcas de desgaste, odores, manchas, mofo, rasgos</p></div></div></div></div>
+</section>
+<p class="w-fit max-w-[90%] mx-auto my-12 bg-roxo text-white rounded-xl px-16 py-5 text-center font-titulo text-xl">O que não serve para mim<br>SERVE PARA ALGUÉM?</p>
+<section class="max-w-4xl mx-auto px-5 grid md:grid-cols-2 gap-8 text-center">
+  <figure><figcaption class="font-titulo text-3xl -rotate-6 mb-3">Isso sim! <span class="text-roxo">✓</span></figcaption><img src="img/permitido.png" alt="Mochila, camiseta, boneca, caneca, toalhas, meias e torradeira em bom estado" class="w-full"></figure>
+  <figure class="md:mt-12"><figcaption class="font-titulo text-3xl rotate-6 mb-3">Isso não dá! <span class="text-roxo">✕</span></figcaption><img src="img/negado.png" alt="Almofada rasgada, caneca e óculos quebrados, tênis, relógio, carrinho e roupa danificados" class="w-full"></figure>
+</section>
+<p class="text-center mt-10"><a href="../doar/index.html" class="inline-block bg-limao border-2 border-roxo rounded-xl px-5 py-2 font-titulo text-3xl text-roxo">Bora doar!</a></p>
+  </main>
+  <!-- RODAPÉ (igual em todas as páginas) -->
+  <footer class="papel-rodape mt-16 pt-16 pb-5">
+    <div class="max-w-6xl mx-auto px-5">
+      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3">
+        <div class="font-titulo text-roxo">
+          <p class="text-5xl leading-none">oikos</p>
+          <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
+          <nav aria-label="Rodapé" class="mt-3 flex flex-col text-sm tracking-widest text-contorno">
+            <a class="hover:text-lilas" href="../home/index.html">Home</a><a class="hover:text-lilas" href="../cadastro/index.html">Cadastro</a><a class="hover:text-lilas" href="../instruções/index.html">Instruções</a>
+          </nav>
+        </div>
+        <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg">Entrar em Contato</a>
+      </div>
+      <p class="mt-4 text-[11px] text-contorno/80">© 2026 Oikos. todos os direitos reservados. Feito com amor para transformar vidas</p>
+    </div>
+  </footer>
+</body>
+</html>
