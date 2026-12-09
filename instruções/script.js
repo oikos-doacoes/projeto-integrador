@@ -1,23 +1,41 @@
 // 1) Cores e fontes
 tailwind.config = {
-  theme: { extend: {
-    colors: {
-      areia: '#E9DDB7', creme: '#FEF6E9', roxo: '#4F2575', contorno: '#2E1A47',
-      lilas: '#9B4FD0', orquidea: '#C283D1', lavanda: '#E1D2F0', limao: '#DEF264'
+  theme: {
+    extend: {
+      colors: {
+        areia: '#E9DDB7',
+        creme: '#FEF6E9',
+        roxo: '#4F2575',
+        contorno: '#2E1A47',
+        lilas: '#9B4FD0',
+        orquidea: '#C283D1',
+        lavanda: '#E1D2F0',
+        limao: '#DEF264',
+      },
+      fontFamily: {
+        titulo: ['"Akaya Kanadaka"', 'cursive'],
+        corpo: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: { carta: '3px 3px 0 #2E1A47' },
     },
-    fontFamily: {
-      titulo: ['"Akaya Kanadaka"', 'cursive'],
-      corpo: ['Inter', 'system-ui', 'sans-serif']
-    },
-    boxShadow: { carta: '3px 3px 0 #2E1A47' }
-  } }
+  },
 };
 
 // 2) Janelas e avisos
 // Protótipo sem servidor: guardamos apenas um "sim/não" de cadastro concluído.
 const Oikos = {
-  cadastrado() { try { return localStorage.getItem('oikos-cadastro') === 'sim'; } catch (e) { return false; } },
-  concluirCadastro() { try { localStorage.setItem('oikos-cadastro', 'sim'); } catch (e) {} },
+  cadastrado() {
+    try {
+      return localStorage.getItem('oikos-cadastro') === 'sim';
+    } catch (e) {
+      return false;
+    }
+  },
+  concluirCadastro() {
+    try {
+      localStorage.setItem('oikos-cadastro', 'sim');
+    } catch (e) {}
+  },
 
   modal(html) {
     const d = document.createElement('dialog');
@@ -25,7 +43,9 @@ const Oikos = {
       class="absolute -top-2 -right-2 z-10 w-9 h-9 rounded-full bg-[#4B0A9E] text-white text-xl font-bold">✕</button>
       <div class="rolagem">${html}</div></div>`;
     document.body.appendChild(d);
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-fechar]')) d.close(); });
+    d.addEventListener('click', (e) => {
+      if (e.target === d || e.target.closest('[data-fechar]')) d.close();
+    });
     d.addEventListener('close', () => d.remove());
     d.showModal();
     return d;
@@ -38,17 +58,18 @@ const Oikos = {
     this.modal(`<div class="max-w-xl mx-auto pb-8">
       <div class="bg-creme border border-contorno rounded-2xl shadow-carta px-6 pt-8 pb-14 text-center text-roxo">
         <svg viewBox="0 0 112 112" class="w-32 mx-auto" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="55" cy="56" r="50"/>${rosto}</svg>
-        <div class="mt-6 font-titulo text-xl md:text-2xl leading-relaxed">${linhas.map(l => `<p>${l}</p>`).join('')}</div>
+        <div class="mt-6 font-titulo text-xl md:text-2xl leading-relaxed">${linhas.map((l) => `<p>${l}</p>`).join('')}</div>
       </div>
       <a href="${destino}" class="block w-72 max-w-full mx-auto -mt-6 relative text-center bg-limao border border-contorno rounded-full shadow-carta py-3 text-lg font-semibold text-roxo">${rotulo} ↗</a>
     </div>`);
-  }
+  },
 };
 
 // Roda depois que a página carrega
 document.addEventListener('DOMContentLoaded', () => {
   // Menu do celular
-  const botao = document.getElementById('abrir-menu'), movel = document.getElementById('menu-movel');
+  const botao = document.getElementById('abrir-menu'),
+    movel = document.getElementById('menu-movel');
   botao.addEventListener('click', () => {
     const abriu = movel.classList.toggle('hidden') === false;
     movel.classList.toggle('flex', abriu);

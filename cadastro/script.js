@@ -1,30 +1,35 @@
 // 1) Cores e fontes
 tailwind.config = {
-  theme: { extend: {
-    colors: {
-      areia: '#E9DDB7', creme: '#FEF6E9', roxo: '#4F2575', contorno: '#2E1A47',
-      lilas: '#9B4FD0', orquidea: '#C283D1', lavanda: '#E1D2F0', limao: '#DEF264'
+  theme: {
+    extend: {
+      colors: {
+        areia: '#E9DDB7',
+        creme: '#FEF6E9',
+        roxo: '#4F2575',
+        contorno: '#2E1A47',
+        lilas: '#9B4FD0',
+        orquidea: '#C283D1',
+        lavanda: '#E1D2F0',
+        limao: '#DEF264',
+      },
+      fontFamily: {
+        titulo: ['"Akaya Kanadaka"', 'cursive'],
+        corpo: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      boxShadow: { carta: '3px 3px 0 #2E1A47' },
     },
-    fontFamily: {
-      titulo: ['"Akaya Kanadaka"', 'cursive'],
-      corpo: ['Inter', 'system-ui', 'sans-serif']
-    },
-    boxShadow: { carta: '3px 3px 0 #2E1A47' }
-  } }
+  },
 };
 
 // 2) Textos legais
-// Preencha os dados abaixo: eles aparecem no cabeçalho e no final dos dois documentos.
 const OIKOS_INFO = {
   nome: 'Oikos',
-  data: '[DATA DE PUBLICAÇÃO]',
-  responsavel: '[NOME DO RESPONSÁVEL OU DA ORGANIZAÇÃO]',
-  email: '[E-MAIL DE CONTATO]',
-  site: '[ENDEREÇO DO SITE]'
+  data: '09/12/2026',
+  responsavel: 'Maria Eduarda Delmondes, Pedro Henrique',
+  email: 'phlliberato@outlook.com',
+  site: 'https://oikos-doacoes.github.io/projeto-integrador',
 };
 
-// Formato do texto: "# " = título de seção, "## " = subtítulo, "- " = item de lista,
-// **negrito**, {nome} {data} {responsavel} {email} {site} = valores de OIKOS_INFO.
 const DOCS = {
   termos: {
     titulo: 'Termos de Uso',
@@ -149,7 +154,7 @@ Em caso de dúvidas, sugestões ou solicitações relacionadas à utilização d
 **E-mail:** {email}
 **Site:** {site}
 **{nome} — Solidariedade que conecta pessoas.**
-`
+`,
   },
 
   privacidade: {
@@ -268,27 +273,35 @@ Em caso de dúvidas, solicitações ou esclarecimentos relacionados à privacida
 **Site:** {site}
 Nosso compromisso é promover um ambiente digital seguro, transparente e solidário, utilizando as informações recebidas de maneira responsável e buscando constantemente aprimorar os serviços oferecidos à comunidade.
 **{nome} — Solidariedade que conecta pessoas.**
-`
-  }
+`,
+  },
 };
 
-// Converte o texto simples acima em HTML
 function textoParaHtml(texto) {
-  const inline = s => s
-    .replace(/\{(\w+)\}/g, (_, k) => OIKOS_INFO[k] ?? '')
-    .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
-  let html = '', lista = false;
+  const inline = (s) =>
+    s
+      .replace(/\{(\w+)\}/g, (_, k) => OIKOS_INFO[k] ?? '')
+      .replace(/\*\*(.+?)\*\*/g, '<strong>$1</strong>');
+  let html = '',
+    lista = false;
   for (const bruta of texto.trim().split('\n')) {
     const l = bruta.trim();
     const item = l.startsWith('- ');
-    if (lista && !item) { html += '</ul>'; lista = false; }
+    if (lista && !item) {
+      html += '</ul>';
+      lista = false;
+    }
     if (!l) continue;
     if (item) {
-      if (!lista) { html += '<ul class="list-disc pl-6 space-y-1">'; lista = true; }
+      if (!lista) {
+        html += '<ul class="list-disc pl-6 space-y-1">';
+        lista = true;
+      }
       html += `<li>${inline(l.slice(2))}</li>`;
-    }
-    else if (l.startsWith('## ')) html += `<h4 class="font-semibold pt-2">${inline(l.slice(3))}</h4>`;
-    else if (l.startsWith('# ')) html += `<h3 class="font-titulo text-xl pt-4">${inline(l.slice(2))}</h3>`;
+    } else if (l.startsWith('## '))
+      html += `<h4 class="font-semibold pt-2">${inline(l.slice(3))}</h4>`;
+    else if (l.startsWith('# '))
+      html += `<h3 class="font-titulo text-xl pt-4">${inline(l.slice(2))}</h3>`;
     else html += `<p>${inline(l)}</p>`;
   }
   return lista ? html + '</ul>' : html;
@@ -297,10 +310,20 @@ function textoParaHtml(texto) {
 // 3) Janelas e avisos
 // Protótipo sem servidor: guardamos apenas um "sim/não" de cadastro concluído.
 const Oikos = {
-  aceites: {}, // { termos: true, privacidade: true } — vale até recarregar a página
+  aceites: {},
 
-  cadastrado() { try { return localStorage.getItem('oikos-cadastro') === 'sim'; } catch (e) { return false; } },
-  concluirCadastro() { try { localStorage.setItem('oikos-cadastro', 'sim'); } catch (e) {} },
+  cadastrado() {
+    try {
+      return localStorage.getItem('oikos-cadastro') === 'sim';
+    } catch (e) {
+      return false;
+    }
+  },
+  concluirCadastro() {
+    try {
+      localStorage.setItem('oikos-cadastro', 'sim');
+    } catch (e) {}
+  },
 
   modal(html) {
     const d = document.createElement('dialog');
@@ -308,16 +331,18 @@ const Oikos = {
       class="absolute -top-2 -right-2 z-10 w-9 h-9 rounded-full bg-[#4B0A9E] text-white text-xl font-bold">✕</button>
       <div class="rolagem">${html}</div></div>`;
     document.body.appendChild(d);
-    d.addEventListener('click', e => { if (e.target === d || e.target.closest('[data-fechar]')) d.close(); });
+    d.addEventListener('click', (e) => {
+      if (e.target === d || e.target.closest('[data-fechar]')) d.close();
+    });
     d.addEventListener('close', () => d.remove());
     d.showModal();
     return d;
   },
 
-  // Abre Termos de Uso ou Política de Privacidade; a caixa de aceite surge ao chegar no fim do texto
   documento(chave, botao) {
     const doc = DOCS[chave];
-    const d = this.modal(`<div class="max-w-2xl mx-auto bg-creme border border-contorno rounded-2xl shadow-carta text-roxo font-corpo">
+    const d = this
+      .modal(`<div class="max-w-2xl mx-auto bg-creme border border-contorno rounded-2xl shadow-carta text-roxo font-corpo">
       <div class="px-6 pt-6 pb-3">
         <h2 class="font-titulo text-2xl md:text-3xl leading-tight">${doc.titulo}</h2>
         <p class="text-xs mt-1 opacity-70">Última atualização: ${OIKOS_INFO.data}</p>
@@ -338,23 +363,43 @@ const Oikos = {
       </div>
     </div>`);
 
-    const texto = d.querySelector('[data-texto]'), dica = d.querySelector('[data-dica]'),
-          caixa = d.querySelector('[data-confirma]'), marca = d.querySelector('[data-marca]'),
-          ok = d.querySelector('[data-ok]');
+    const texto = d.querySelector('[data-texto]'),
+      dica = d.querySelector('[data-dica]'),
+      caixa = d.querySelector('[data-confirma]'),
+      marca = d.querySelector('[data-marca]'),
+      ok = d.querySelector('[data-ok]');
 
-    const liberar = () => { dica.classList.add('hidden'); caixa.classList.remove('hidden'); };
-    const noFim = () => texto.scrollTop + texto.clientHeight >= texto.scrollHeight - 8;
-    const checar = () => { if (noFim()) { liberar(); texto.removeEventListener('scroll', checar); } };
+    const liberar = () => {
+      dica.classList.add('hidden');
+      caixa.classList.remove('hidden');
+    };
+    const noFim = () =>
+      texto.scrollTop + texto.clientHeight >= texto.scrollHeight - 8;
+    const checar = () => {
+      if (noFim()) {
+        liberar();
+        texto.removeEventListener('scroll', checar);
+      }
+    };
 
     texto.addEventListener('scroll', checar);
     checar(); // caso o texto caiba inteiro sem rolagem
 
-    if (this.aceites[chave]) { liberar(); marca.checked = true; ok.disabled = false; }
+    if (this.aceites[chave]) {
+      liberar();
+      marca.checked = true;
+      ok.disabled = false;
+    }
 
-    marca.addEventListener('change', () => { ok.disabled = !marca.checked; });
+    marca.addEventListener('change', () => {
+      ok.disabled = !marca.checked;
+    });
     ok.addEventListener('click', () => {
       this.aceites[chave] = true;
-      if (botao && !botao.dataset.ok) { botao.dataset.ok = '1'; botao.append(' ✓'); }
+      if (botao && !botao.dataset.ok) {
+        botao.dataset.ok = '1';
+        botao.append(' ✓');
+      }
       d.close();
     });
   },
@@ -366,35 +411,53 @@ const Oikos = {
     this.modal(`<div class="max-w-xl mx-auto pb-8">
       <div class="bg-creme border border-contorno rounded-2xl shadow-carta px-6 pt-8 pb-14 text-center text-roxo">
         <svg viewBox="0 0 112 112" class="w-32 mx-auto" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" aria-hidden="true"><circle cx="55" cy="56" r="50"/>${rosto}</svg>
-        <div class="mt-6 font-titulo text-xl md:text-2xl leading-relaxed">${linhas.map(l => `<p>${l}</p>`).join('')}</div>
+        <div class="mt-6 font-titulo text-xl md:text-2xl leading-relaxed">${linhas.map((l) => `<p>${l}</p>`).join('')}</div>
       </div>
       <a href="${destino}" class="block w-72 max-w-full mx-auto -mt-6 relative text-center bg-limao border border-contorno rounded-full shadow-carta py-3 text-lg font-semibold text-roxo">${rotulo} ↗</a>
     </div>`);
-  }
+  },
 };
 
-// Roda depois que a página carrega
 document.addEventListener('DOMContentLoaded', () => {
   // Menu do celular
-  const botao = document.getElementById('abrir-menu'), movel = document.getElementById('menu-movel');
+  const botao = document.getElementById('abrir-menu'),
+    movel = document.getElementById('menu-movel');
   botao.addEventListener('click', () => {
     const abriu = movel.classList.toggle('hidden') === false;
     movel.classList.toggle('flex', abriu);
     botao.setAttribute('aria-expanded', abriu);
   });
 
-  // Desta página
+  const $ = (id) => document.getElementById(id);
+  const diz = (t) => ($('status').textContent = t);
+  $('enviar').onclick = () => {
+    if ($('telefone').reportValidity())
+      diz('Demonstração: nenhum SMS é enviado. Digite 6 números quaisquer.');
+  };
+  $('verificar').onclick = () => {
+    if ($('codigo').reportValidity()) diz('Código aceito (demonstração).');
+  };
+  $('cadastro').onsubmit = (e) => {
+    e.preventDefault();
+    Oikos.concluirCadastro();
+    e.target.reset();
+    diz('');
+    Oikos.aviso(
+      true,
+      ['TUDO CERTO!', 'Seu cadastro foi concluído!'],
+      'Explorar doações',
+      '../doações/index.html',
+    );
+  };
 
-    const $ = id => document.getElementById(id);
-    const diz = t => $('status').textContent = t;
-    $('enviar').onclick = () => { if ($('telefone').reportValidity()) diz('Demonstração: nenhum SMS é enviado. Digite 6 números quaisquer.'); };
-    $('verificar').onclick = () => { if ($('codigo').reportValidity()) diz('Código aceito (demonstração).'); };
-    $('cadastro').onsubmit = e => {
-      e.preventDefault(); Oikos.concluirCadastro(); e.target.reset(); diz('');
-      Oikos.aviso(true, ['TUDO CERTO!', 'Seu cadastro foi concluído!'], 'Explorar doações', '../doações/index.html');
-    };
-
-    // Botões amarelos: o data-doc diz qual documento abrir (qualquer texto com "privacidade" abre a política)
-    document.querySelectorAll('[data-doc]').forEach(b => b.onclick = () =>
-      Oikos.documento(/privacidade/i.test(b.dataset.doc) ? 'privacidade' : 'termos', b));
+  document
+    .querySelectorAll('[data-doc]')
+    .forEach(
+      (b) =>
+        (b.onclick = () =>
+          Oikos.documento(
+            /privacidade/i.test(b.dataset.doc) ? 'privacidade' : 'termos',
+            b,
+          )),
+    );
 });

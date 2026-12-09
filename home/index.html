@@ -1,100 +1,475 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Home · Oikos</title>
-  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="script.js"></script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-pagina="index" class="font-corpo text-contorno min-h-screen flex flex-col">
-  <!-- CABEÇALHO E MENU (iguais em todas as páginas) -->
-  <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
-    <div class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4">
-      <a href="../home/index.html" aria-label="Oikos, página inicial" class="shrink-0 block"><img src="img/logo-oikos.webp" alt="Oikos" width="352" height="202" class="h-24 w-auto -my-6 -ml-5 max-w-none"></a>
-      <nav aria-label="Principal" class="hidden lg:flex gap-7 font-titulo tracking-widest"><a href="../home/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../meu historico/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a></nav>
-      <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight">Entrar em Contato</a>
-      <button id="abrir-menu" class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo" aria-expanded="false" aria-controls="menu-movel">Menu</button>
-    </div>
-    <nav id="menu-movel" aria-label="Principal (celular)" class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg">
-      <a href="../home/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../meu historico/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a><a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1">Entrar em Contato</a>
-    </nav>
-  </header>
-  <main class="flex-1">
-
-<section class="max-w-6xl mx-auto px-5 pt-16 pb-14 grid md:grid-cols-[1fr_360px] gap-8 items-center">
-  <div>
-    <p class="inline-block bg-lavanda border border-roxo rounded-full px-4 py-1 text-[10px] font-bold text-roxo uppercase">Gente perto. Impacto de verdade.</p>
-    <h1 class="text-4xl md:text-5xl mt-4 leading-tight">Transforme generosidade<br class="hidden md:inline"> em realidade.</h1>
-    <p class="font-titulo text-3xl text-roxo mt-3">Faça a sua Doação!</p>
-    <p class="text-sm mt-3">O que já fez parte da sua história pode começar outra.<br>Doe, encontre e compartilhe com a sua comunidade.</p>
-    <div class="flex flex-wrap gap-2 mt-4"><a href="../cadastro/index.html" class="bg-roxo text-white rounded-lg px-6 py-2 text-xs font-semibold shadow-carta">Quero doar ↗</a><a href="../cadastro/index.html" class="bg-creme border border-contorno rounded-lg px-5 py-2 text-xs font-semibold">Explorar doações</a></div>
-  </div>
-  <div class="relative h-[360px] w-[320px] mx-auto" aria-hidden="true">
-    <div class="absolute w-[300px] h-[300px] rounded-full bg-[#B066DD] top-8 left-3"></div>
-    <figure class="absolute bg-creme border border-contorno shadow-carta p-2 w-40 top-0 left-4 -rotate-6"><img src="img/roupas-dobradas.png" alt="pilha de roupas" class="w-full"><figcaption class="font-titulo text-center pt-2">Um novo começo :)</figcaption></figure>
-    <figure class="absolute bg-creme border border-contorno shadow-carta p-2 w-36 top-36 right-1 rotate-6"><img src="img/mochilas.png" alt="mochilas" class="w-full"><figcaption class="font-titulo text-center pt-2">Doar faz bem!</figcaption></figure>
-    <p class="absolute top-3 -right-2 rotate-6 bg-limao border border-contorno rounded-full shadow-carta px-4 py-1 font-titulo text-lg">Bora doar?</p>
-  </div>
-</section>
-<section class="limao-granulado py-12"><div class="max-w-6xl mx-auto px-5">
-  <h2 class="text-3xl text-roxo">Doações!</h2>
-  <div class="flex flex-wrap justify-between text-xs mb-3"><p>Encontre algo que precisa. Compartilhe o que pode.</p><p class="font-semibold">Perto de você • Selecionar região</p></div>
-  <div class="bg-limao rounded-xl shadow p-1.5 flex justify-between mb-10"><a href="../doações/index.html" class="bg-roxo text-white rounded-full px-4 py-1 text-xs font-semibold">Todas</a><a href="../doações/index.html" class="bg-lavanda border border-roxo rounded-full px-7 py-1 text-xs font-semibold">Filtrar por:</a></div>
-  <div id="cartoes" class="grid sm:grid-cols-3 gap-5"></div>
-  <p class="text-center mt-6"><a href="../doações/index.html" class="inline-block bg-creme border border-contorno rounded-lg px-5 py-2 text-xs font-semibold">Ver mais doações</a></p>
-  <div class="barra mt-6" aria-hidden="true"><span style="width:33%"></span></div>
-</div></section>
-<section class="bg-creme border-y-2 border-contorno py-8"><div class="max-w-6xl mx-auto px-5">
-  <h2 class="text-2xl mb-5">Um gesto simples. Uma nova história.</h2>
-  <ol class="grid md:grid-cols-3 gap-6">
-  <li class="flex gap-3"><span class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-lavanda grid place-items-center font-titulo">01</span><div><h3 class="text-lg">Separe com carinho</h3><p class="text-xs mt-1">Escolha o que está em bom estado e pode fazer a diferença.</p></div></li>
-  <li class="flex gap-3"><span class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-limao grid place-items-center font-titulo">02</span><div><h3 class="text-lg">Publique sua doação</h3><p class="text-xs mt-1">Cadastre o item e conte um pouco sobre o que você quer doar.</p></div></li>
-  <li class="flex gap-3"><span class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-lavanda grid place-items-center font-titulo">03</span><div><h3 class="text-lg">Conecte-se por perto</h3><p class="text-xs mt-1">Combine a entrega e faça a doação chegar a quem precisa.</p></div></li>
-  </ol>
-</div></section>
-<section class="max-w-6xl mx-auto px-5 pt-16 pb-24">
-  <div class="relative bg-creme border border-contorno rounded-2xl shadow-carta">
-    <h2 class="relative -top-7 w-fit mx-auto bg-limao border border-contorno rounded-lg shadow-carta px-5 py-3 text-4xl text-roxo">Por que Doar?</h2>
-   <div class="mx-5 md:mx-14 video-box rounded-3xl aspect-video border border-contorno">
-  <video id="video-comercial" class="w-full h-full" controls preload="metadata" playsinline poster="img/Oikos comercial com som.mp4" aria-label="Vídeo: um gesto de carinho que atravessa a rua e chega onde mais importa">
-    <source src="img/Oikos comercial com som.mp4" type="video/mp4">
-    Seu navegador não suporta vídeo.
-  </video>
-  <button id="play-comercial" type="button" class="video-play" aria-label="Assistir ao vídeo"><span aria-hidden="true">▶</span></button>
-</div>
-  <div class="relative z-10 mt-8 mx-5 md:mx-14 translate-y-1/2"><div class="bg-roxo text-white rounded-2xl shadow-carta p-5 flex flex-wrap items-center justify-between gap-4"><div><h2 class="text-2xl">Tem algo parado por aí?</h2><p class="text-xs">Por aqui, o que sobra para um pode ser o começo de outro.</p></div><a href="../instruções/index.html" class="bg-limao text-contorno rounded-lg px-6 py-2 text-xs font-semibold shadow-carta">Como ajudar ↗</a></div></div>
-  </div>
-</section>
-<section class="bg-creme border-y-2 border-contorno py-10"><div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-3 gap-12"><figure class="text-center"><div class="video-box rounded-2xl aspect-video border border-contorno"><video data-video-card class="w-full h-full" muted loop playsinline preload="metadata" poster="img/Oikos card como selecionar com som.mp4" aria-label="Vídeo: Como selecionar?"><source src="img/Oikos card como selecionar com som.mp4" type="video/mp4"></video><button type="button" data-som class="video-som" aria-label="Ativar som" aria-pressed="false">🔇</button></div><figcaption class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo">Como selecionar?</figcaption></figure><figure class="text-center"><div class="video-box rounded-2xl aspect-video border border-contorno"><video data-video-card class="w-full h-full" muted loop playsinline preload="metadata" poster="img/Oikos card grandes doacoes com som.mp4" aria-label="Vídeo: Grandes Doações"><source src="img/Oikos card grandes doacoes com som.mp4" type="video/mp4"></video><button type="button" data-som class="video-som" aria-label="Ativar som" aria-pressed="false">🔇</button></div><figcaption class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo">Grandes Doações</figcaption></figure><figure class="text-center"><div class="video-box rounded-2xl aspect-video border border-contorno"><video data-video-card class="w-full h-full" muted loop playsinline preload="metadata" poster="img/Oikos card como embalar com som.mp4" aria-label="Vídeo: Como Embalar?"><source src="img/Oikos card como embalar com som.mp4" type="video/mp4"></video><button type="button" data-som class="video-som" aria-label="Ativar som" aria-pressed="false">🔇</button></div><figcaption class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo">Como Embalar?</figcaption></figure></div></section>
-<section class="max-w-6xl mx-auto px-5 pt-16">
-  <div class="bg-roxo text-white rounded-2xl shadow-carta p-5 flex flex-wrap items-center justify-between gap-4"><div><h2 class="text-2xl">Que tal ajudar uma ONG?</h2><p class="text-xs">Pequenos gestos geram grandes mudanças na vida de quem precisa.</p></div><a href="../doar/index.html" class="bg-limao text-contorno rounded-lg px-6 py-2 text-xs font-semibold shadow-carta">Fazer uma doação a ONGS ↗</a></div>
-  <!-- Imagem única com os logotipos das ONGs parceiras (salve em img/logotipos-ongs.png).
-       Use logotipos com autorização das instituições. -->
-  <figure class="mt-14 bg-white border border-contorno rounded-2xl shadow-carta p-4 md:p-8">
-    <img src="img/logotipos-ongs.png"
-         alt="Logotipos das ONGs parceiras: Médicos Sem Fronteiras, Cruz Vermelha Brasileira, UNICEF Brasil, AACD, APAE, Gerando Falcões, TETO, Amigos do Bem, Ação da Cidadania, Aldeias Infantis SOS, ChildFund Brasil e Criança Esperança"
-         loading="lazy" class="w-full h-auto mx-auto max-w-4xl">
-  </figure>
-</section>
-  </main>
-  <!-- RODAPÉ (igual em todas as páginas) -->
-  <footer class="papel-rodape mt-auto pt-16 pb-5">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3">
-        <div class="font-titulo text-roxo">
-          <p class="text-5xl leading-none">oikos</p>
-          <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
-          <nav aria-label="Rodapé" class="mt-3 flex flex-col text-sm tracking-widest text-contorno">
-            <a class="hover:text-lilas" href="../home/index.html">Home</a><a class="hover:text-lilas" href="../cadastro/index.html">Cadastro</a><a class="hover:text-lilas" href="../instruções/index.html">Instruções</a>
-          </nav>
-        </div>
-        <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg">Entrar em Contato</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Home · Oikos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    data-pagina="index"
+    class="font-corpo text-contorno min-h-screen flex flex-col"
+  >
+    <!--CABEÇALHO-->
+    <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
+      <div
+        class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4"
+      >
+        <a
+          href="../home/index.html"
+          aria-label="Oikos, página inicial"
+          class="shrink-0 block"
+          ><img
+            src="img/logo-oikos.webp"
+            alt="Oikos"
+            width="352"
+            height="202"
+            class="h-24 w-auto -my-6 -ml-5 max-w-none"
+        /></a>
+        <nav
+          aria-label="Principal"
+          class="hidden lg:flex gap-7 font-titulo tracking-widest"
+        >
+          <a
+            href="../home/index.html"
+            aria-current="page"
+            class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas"
+            >Home</a
+          ><a
+            href="../cadastro/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Cadastro</a
+          ><a
+            href="../instruções/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Instruções</a
+          ><a
+            href="../doações/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doações</a
+          ><a
+            href="../doar/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doar</a
+          ><a
+            href="../meu historico/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Meu histórico</a
+          >
+        </nav>
+        <a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight"
+          >Entrar em Contato</a
+        >
+        <button
+          id="abrir-menu"
+          class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo"
+          aria-expanded="false"
+          aria-controls="menu-movel"
+        >
+          Menu
+        </button>
       </div>
-      <p class="mt-4 text-[11px] text-contorno/80">© 2026 Oikos. todos os direitos reservados. Feito com amor para transformar vidas</p>
-    </div>
-  </footer>
-</body>
+      <nav
+        id="menu-movel"
+        aria-label="Principal (celular)"
+        class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg"
+      >
+        <a
+          href="../home/index.html"
+          aria-current="page"
+          class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas"
+          >Home</a
+        ><a
+          href="../cadastro/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Cadastro</a
+        ><a
+          href="../instruções/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Instruções</a
+        ><a
+          href="../doações/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doações</a
+        ><a
+          href="../doar/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doar</a
+        ><a
+          href="../meu historico/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Meu histórico</a
+        ><a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1"
+          >Entrar em Contato</a
+        >
+      </nav>
+    </header>
+    <main class="flex-1">
+      <section
+        class="max-w-6xl mx-auto px-5 pt-16 pb-14 grid md:grid-cols-[1fr_360px] gap-8 items-center"
+      >
+        <div>
+          <p
+            class="inline-block bg-lavanda border border-roxo rounded-full px-4 py-1 text-[10px] font-bold text-roxo uppercase"
+          >
+            Gente perto. Impacto de verdade.
+          </p>
+          <h1 class="text-4xl md:text-5xl mt-4 leading-tight">
+            Transforme generosidade<br class="hidden md:inline" />
+            em realidade.
+          </h1>
+          <p class="font-titulo text-3xl text-roxo mt-3">Faça a sua Doação!</p>
+          <p class="text-sm mt-3">
+            O que já fez parte da sua história pode começar outra.<br />Doe,
+            encontre e compartilhe com a sua comunidade.
+          </p>
+          <div class="flex flex-wrap gap-2 mt-4">
+            <a
+              href="../cadastro/index.html"
+              class="bg-roxo text-white rounded-lg px-6 py-2 text-xs font-semibold shadow-carta"
+              >Quero doar ↗</a
+            ><a
+              href="../cadastro/index.html"
+              class="bg-creme border border-contorno rounded-lg px-5 py-2 text-xs font-semibold"
+              >Explorar doações</a
+            >
+          </div>
+        </div>
+        <div class="relative h-[360px] w-[320px] mx-auto" aria-hidden="true">
+          <div
+            class="absolute w-[300px] h-[300px] rounded-full bg-[#B066DD] top-8 left-3"
+          ></div>
+          <figure
+            class="absolute bg-creme border border-contorno shadow-carta p-2 w-40 top-0 left-4 -rotate-6"
+          >
+            <img
+              src="img/roupas-dobradas.png"
+              alt="pilha de roupas"
+              class="w-full"
+            />
+            <figcaption class="font-titulo text-center pt-2">
+              Um novo começo :)
+            </figcaption>
+          </figure>
+          <figure
+            class="absolute bg-creme border border-contorno shadow-carta p-2 w-36 top-36 right-1 rotate-6"
+          >
+            <img src="img/mochilas.png" alt="mochilas" class="w-full" />
+            <figcaption class="font-titulo text-center pt-2">
+              Doar faz bem!
+            </figcaption>
+          </figure>
+          <p
+            class="absolute top-3 -right-2 rotate-6 bg-limao border border-contorno rounded-full shadow-carta px-4 py-1 font-titulo text-lg"
+          >
+            Bora doar?
+          </p>
+        </div>
+      </section>
+      <section class="limao-granulado py-12">
+        <div class="max-w-6xl mx-auto px-5">
+          <h2 class="text-3xl text-roxo">Doações!</h2>
+          <div class="flex flex-wrap justify-between text-xs mb-3">
+            <p>Encontre algo que precisa. Compartilhe o que pode.</p>
+            <p class="font-semibold">Perto de você • Selecionar região</p>
+          </div>
+          <div
+            class="bg-limao rounded-xl shadow p-1.5 flex justify-between mb-10"
+          >
+            <a
+              href="../doações/index.html"
+              class="bg-roxo text-white rounded-full px-4 py-1 text-xs font-semibold"
+              >Todas</a
+            ><a
+              href="../doações/index.html"
+              class="bg-lavanda border border-roxo rounded-full px-7 py-1 text-xs font-semibold"
+              >Filtrar por:</a
+            >
+          </div>
+          <div id="cartoes" class="grid sm:grid-cols-3 gap-5"></div>
+          <p class="text-center mt-6">
+            <a
+              href="../doações/index.html"
+              class="inline-block bg-creme border border-contorno rounded-lg px-5 py-2 text-xs font-semibold"
+              >Ver mais doações</a
+            >
+          </p>
+          <div class="barra mt-6" aria-hidden="true">
+            <span style="width: 33%"></span>
+          </div>
+        </div>
+      </section>
+      <section class="bg-creme border-y-2 border-contorno py-8">
+        <div class="max-w-6xl mx-auto px-5">
+          <h2 class="text-2xl mb-5">Um gesto simples. Uma nova história.</h2>
+          <ol class="grid md:grid-cols-3 gap-6">
+            <li class="flex gap-3">
+              <span
+                class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-lavanda grid place-items-center font-titulo"
+                >01</span
+              >
+              <div>
+                <h3 class="text-lg">Separe com carinho</h3>
+                <p class="text-xs mt-1">
+                  Escolha o que está em bom estado e pode fazer a diferença.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span
+                class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-limao grid place-items-center font-titulo"
+                >02</span
+              >
+              <div>
+                <h3 class="text-lg">Publique sua doação</h3>
+                <p class="text-xs mt-1">
+                  Cadastre o item e conte um pouco sobre o que você quer doar.
+                </p>
+              </div>
+            </li>
+            <li class="flex gap-3">
+              <span
+                class="shrink-0 w-9 h-9 rounded-full border border-contorno bg-lavanda grid place-items-center font-titulo"
+                >03</span
+              >
+              <div>
+                <h3 class="text-lg">Conecte-se por perto</h3>
+                <p class="text-xs mt-1">
+                  Combine a entrega e faça a doação chegar a quem precisa.
+                </p>
+              </div>
+            </li>
+          </ol>
+        </div>
+      </section>
+      <section class="max-w-6xl mx-auto px-5 pt-16 pb-24">
+        <div
+          class="relative bg-creme border border-contorno rounded-2xl shadow-carta"
+        >
+          <h2
+            class="relative -top-7 w-fit mx-auto bg-limao border border-contorno rounded-lg shadow-carta px-5 py-3 text-4xl text-roxo"
+          >
+            Por que Doar?
+          </h2>
+          <div
+            class="mx-5 md:mx-14 video-box rounded-3xl aspect-video border border-contorno"
+          >
+            <video
+              id="video-comercial"
+              class="w-full h-full"
+              controls
+              preload="metadata"
+              playsinline
+              poster="img/Oikos comercial com som.mp4"
+              aria-label="Vídeo: um gesto de carinho que atravessa a rua e chega onde mais importa"
+            >
+              <source src="img/Oikos comercial com som.mp4" type="video/mp4" />
+              Seu navegador não suporta vídeo.
+            </video>
+            <button
+              id="play-comercial"
+              type="button"
+              class="video-play"
+              aria-label="Assistir ao vídeo"
+            >
+              <span aria-hidden="true">▶</span>
+            </button>
+          </div>
+          <div class="relative z-10 mt-8 mx-5 md:mx-14 translate-y-1/2">
+            <div
+              class="bg-roxo text-white rounded-2xl shadow-carta p-5 flex flex-wrap items-center justify-between gap-4"
+            >
+              <div>
+                <h2 class="text-2xl">Tem algo parado por aí?</h2>
+                <p class="text-xs">
+                  Por aqui, o que sobra para um pode ser o começo de outro.
+                </p>
+              </div>
+              <a
+                href="../instruções/index.html"
+                class="bg-limao text-contorno rounded-lg px-6 py-2 text-xs font-semibold shadow-carta"
+                >Como ajudar ↗</a
+              >
+            </div>
+          </div>
+        </div>
+      </section>
+      <section class="bg-creme border-y-2 border-contorno py-10">
+        <div class="max-w-6xl mx-auto px-5 grid sm:grid-cols-3 gap-12">
+          <figure class="text-center">
+            <div
+              class="video-box rounded-2xl aspect-video border border-contorno"
+            >
+              <video
+                data-video-card
+                class="w-full h-full"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="img/Oikos card como selecionar com som.mp4"
+                aria-label="Vídeo: Como selecionar?"
+              >
+                <source
+                  src="img/Oikos card como selecionar com som.mp4"
+                  type="video/mp4"
+                /></video
+              ><button
+                type="button"
+                data-som
+                class="video-som"
+                aria-label="Ativar som"
+                aria-pressed="false"
+              >
+                🔇
+              </button>
+            </div>
+            <figcaption
+              class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo"
+            >
+              Como selecionar?
+            </figcaption>
+          </figure>
+          <figure class="text-center">
+            <div
+              class="video-box rounded-2xl aspect-video border border-contorno"
+            >
+              <video
+                data-video-card
+                class="w-full h-full"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="img/Oikos card grandes doacoes com som.mp4"
+                aria-label="Vídeo: Grandes Doações"
+              >
+                <source
+                  src="img/Oikos card grandes doacoes com som.mp4"
+                  type="video/mp4"
+                /></video
+              ><button
+                type="button"
+                data-som
+                class="video-som"
+                aria-label="Ativar som"
+                aria-pressed="false"
+              >
+                🔇
+              </button>
+            </div>
+            <figcaption
+              class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo"
+            >
+              Grandes Doações
+            </figcaption>
+          </figure>
+          <figure class="text-center">
+            <div
+              class="video-box rounded-2xl aspect-video border border-contorno"
+            >
+              <video
+                data-video-card
+                class="w-full h-full"
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster="img/Oikos card como embalar com som.mp4"
+                aria-label="Vídeo: Como Embalar?"
+              >
+                <source
+                  src="img/Oikos card como embalar com som.mp4"
+                  type="video/mp4"
+                /></video
+              ><button
+                type="button"
+                data-som
+                class="video-som"
+                aria-label="Ativar som"
+                aria-pressed="false"
+              >
+                🔇
+              </button>
+            </div>
+            <figcaption
+              class="inline-block mt-3 bg-limao border border-contorno rounded-lg shadow-carta px-4 py-1 font-titulo text-lg text-roxo"
+            >
+              Como Embalar?
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+      <section class="max-w-6xl mx-auto px-5 pt-16">
+        <div
+          class="bg-roxo text-white rounded-2xl shadow-carta p-5 flex flex-wrap items-center justify-between gap-4"
+        >
+          <div>
+            <h2 class="text-2xl">Que tal ajudar uma ONG?</h2>
+            <p class="text-xs">
+              Pequenos gestos geram grandes mudanças na vida de quem precisa.
+            </p>
+          </div>
+          <a
+            href="../doar/index.html"
+            class="bg-limao text-contorno rounded-lg px-6 py-2 text-xs font-semibold shadow-carta"
+            >Fazer uma doação a ONGS ↗</a
+          >
+        </div>
+        <figure
+          class="mt-14 bg-white border border-contorno rounded-2xl shadow-carta p-4 md:p-8"
+        >
+          <img
+            src="img/logotipos-ongs.png"
+            alt="Logotipos das ONGs parceiras: Médicos Sem Fronteiras, Cruz Vermelha Brasileira, UNICEF Brasil, AACD, APAE, Gerando Falcões, TETO, Amigos do Bem, Ação da Cidadania, Aldeias Infantis SOS, ChildFund Brasil e Criança Esperança"
+            loading="lazy"
+            class="w-full h-auto mx-auto max-w-4xl"
+          />
+        </figure>
+      </section>
+    </main>
+    <!--RODAPÉ-->
+    <footer class="papel-rodape mt-auto pt-16 pb-5">
+      <div class="max-w-6xl mx-auto px-5">
+        <div
+          class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3"
+        >
+          <div class="font-titulo text-roxo">
+            <p class="text-5xl leading-none">oikos</p>
+            <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
+            <nav
+              aria-label="Rodapé"
+              class="mt-3 flex flex-col text-sm tracking-widest text-contorno"
+            >
+              <a class="hover:text-lilas" href="../home/index.html">Home</a
+              ><a class="hover:text-lilas" href="../cadastro/index.html"
+                >Cadastro</a
+              ><a class="hover:text-lilas" href="../instruções/index.html"
+                >Instruções</a
+              >
+            </nav>
+          </div>
+          <a
+            href="../suporte/index.html"
+            class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg"
+            >Entrar em Contato</a
+          >
+        </div>
+        <p class="mt-4 text-[11px] text-contorno/80">
+          © 2026 Oikos. todos os direitos reservados. Feito com amor para
+          transformar vidas
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>

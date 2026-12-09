@@ -1,252 +1,595 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Entrar em Contato · Oikos</title>
-  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="script.js"></script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-pagina="contato" class="font-corpo text-contorno">
-  <!-- CABEÇALHO E MENU (iguais em todas as páginas) -->
-  <header class="papel-topo relative z-30 h-[130px] md:h-[150px] -mb-[24px]">
-    <div class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4">
-      <a href="../home/index.html" aria-label="Oikos, página inicial" class="shrink-0 block"><img src="img/logo-oikos.webp" alt="Oikos" width="352" height="202" class="h-24 w-auto -my-6 -ml-5 max-w-none"></a>
-      <nav aria-label="Principal" class="hidden lg:flex gap-7 font-titulo tracking-widest"><a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a></nav>
-      <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight">Entrar em Contato</a>
-      <button id="abrir-menu" class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo" aria-expanded="false" aria-controls="menu-movel">Menu</button>
-    </div>
-    <nav id="menu-movel" aria-label="Principal (celular)" class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg">
-      <a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a><a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1">Entrar em Contato</a>
-    </nav>
-  </header>
-  <main>
-
-<section class="max-w-3xl mx-auto px-5 py-16 text-center">
-  <h1 class="text-3xl text-roxo">ENTRAR EM CONTATO</h1><p id="suporte-sub" class="mb-12">Qual tipo de suporte você precisa?</p>
-
-  <!-- PASSO 1: escolha do assunto -->
-  <div id="suporte-assuntos" class="space-y-14"><button data-assunto="AJUDA PARA DOAR" class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda">AJUDA PARA DOAR</button><button data-assunto="AJUDA COM MINHA DOAÇÃO" class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda">AJUDA COM MINHA DOAÇÃO</button><button data-assunto="OUTRAS DÚVIDAS" class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda">OUTRAS DÚVIDAS</button></div>
-
-  <!-- PASSO 2: atendimento (chat simulado) -->
-  <div id="chat" hidden class="text-left bg-creme border border-contorno rounded-2xl shadow-carta overflow-hidden">
-    <div class="flex items-center justify-between gap-3 px-4 py-3 border-b border-contorno bg-lavanda">
-      <div>
-        <p class="font-titulo text-roxo leading-tight">Ana · Atendimento Oikos</p>
-        <p class="text-xs"><span class="inline-block w-2 h-2 rounded-full bg-green-500 align-middle"></span> online · <span id="chat-assunto"></span></p>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Entrar em Contato · Oikos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body data-pagina="contato" class="font-corpo text-contorno">
+    <!--CABEÇALHO-->
+    <header class="papel-topo relative z-30 h-[130px] md:h-[150px] -mb-[24px]">
+      <div
+        class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4"
+      >
+        <a
+          href="../home/index.html"
+          aria-label="Oikos, página inicial"
+          class="shrink-0 block"
+          ><img
+            src="img/logo-oikos.webp"
+            alt="Oikos"
+            width="352"
+            height="202"
+            class="h-24 w-auto -my-6 -ml-5 max-w-none"
+        /></a>
+        <nav
+          aria-label="Principal"
+          class="hidden lg:flex gap-7 font-titulo tracking-widest"
+        >
+          <a
+            href="../home/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Home</a
+          ><a
+            href="../cadastro/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Cadastro</a
+          ><a
+            href="../instruções/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Instruções</a
+          ><a
+            href="../doações/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doações</a
+          ><a
+            href="../doar/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doar</a
+          ><a
+            href="../histórico/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Meu histórico</a
+          >
+        </nav>
+        <a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight"
+          >Entrar em Contato</a
+        >
+        <button
+          id="abrir-menu"
+          class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo"
+          aria-expanded="false"
+          aria-controls="menu-movel"
+        >
+          Menu
+        </button>
       </div>
-      <div class="flex gap-2">
-        <button id="chat-trocar" type="button" class="text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 hover:bg-creme">Trocar assunto</button>
-        <button id="chat-encerrar" type="button" class="text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 hover:bg-creme">Encerrar</button>
-      </div>
-    </div>
+      <nav
+        id="menu-movel"
+        aria-label="Principal (celular)"
+        class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg"
+      >
+        <a
+          href="../home/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Home</a
+        ><a
+          href="../cadastro/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Cadastro</a
+        ><a
+          href="../instruções/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Instruções</a
+        ><a
+          href="../doações/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doações</a
+        ><a
+          href="../doar/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doar</a
+        ><a
+          href="../histórico/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Meu histórico</a
+        ><a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1"
+          >Entrar em Contato</a
+        >
+      </nav>
+    </header>
+    <main>
+      <section class="max-w-3xl mx-auto px-5 py-16 text-center">
+        <h1 class="text-3xl text-roxo">ENTRAR EM CONTATO</h1>
+        <p id="suporte-sub" class="mb-12">Qual tipo de suporte você precisa?</p>
 
-    <div id="chat-msgs" role="log" aria-live="polite" aria-label="Mensagens do atendimento" class="h-[380px] overflow-y-auto px-4 py-4 space-y-3 text-sm"></div>
-
-    <div id="chat-quick" class="px-4 pb-3 flex flex-wrap gap-2"></div>
-
-    <form id="chat-form" autocomplete="off" class="flex gap-2 border-t border-contorno p-3">
-      <label for="chat-input" class="sr-only">Digite sua mensagem</label>
-      <input id="chat-input" type="text" maxlength="300" placeholder="Digite sua mensagem…" class="flex-1 border border-contorno rounded-full px-4 py-2 text-sm bg-white">
-      <button type="submit" class="font-titulo text-sm bg-roxo text-white rounded-full px-5 py-2 hover:opacity-90">Enviar</button>
-    </form>
-  </div>
-
-  <p id="chat-aviso" hidden class="mt-4 text-[11px] text-contorno/80">Atendimento demonstrativo: as respostas são simuladas e nenhuma mensagem é enviada a ninguém.</p>
-</section>
-
-<script>
-/* ATENDIMENTO SIMULADO — funciona só no navegador, sem servidor. */
-(function () {
-  var $ = function (id) { return document.getElementById(id); };
-  var assuntos = $('suporte-assuntos'), chat = $('chat'), msgs = $('chat-msgs'),
-      quick = $('chat-quick'), form = $('chat-form'), input = $('chat-input'),
-      tituloAssunto = $('chat-assunto'), sub = $('suporte-sub'), aviso = $('chat-aviso');
-  if (!assuntos || !chat) return;
-
-  var assuntoAtual = '', protocolo = '', encerrado = false, timers = [];
-
-  /* ---------- CONTEÚDO DO ATENDIMENTO (edite aqui) ---------- */
-  var TOPICOS = {
-    'AJUDA PARA DOAR': {
-      saudacao: 'Que bom ter você aqui! Posso te ajudar a doar. Escolha uma opção ou escreva sua dúvida.',
-      opcoes: [
-        { rotulo: 'Como faço uma doação?', resposta: 'É simples: 1) entre em "Doar"; 2) escolha o que quer doar; 3) confirme os dados e finalize. Você precisa estar cadastrado(a) para acompanhar tudo depois em "Meu histórico".' },
-        { rotulo: 'O que posso doar?', resposta: 'Aceitamos itens em bom estado, como roupas, alimentos não perecíveis, livros e itens de higiene. Em "Doar" você vê a lista completa e o que cada campanha está precisando.' },
-        { rotulo: 'Como entrego a doação?', resposta: 'Depois de finalizar, você escolhe entre levar a um ponto de coleta ou combinar a retirada, conforme a disponibilidade da sua região.' }
-      ]
-    },
-    'AJUDA COM MINHA DOAÇÃO': {
-      saudacao: 'Vamos ver sua doação! O que aconteceu? Escolha uma opção ou me conte com suas palavras.',
-      opcoes: [
-        { rotulo: 'Onde vejo o status?', resposta: 'Acesse "Meu histórico": lá aparecem todas as suas doações e o andamento de cada uma (recebida, em separação, entregue).' },
-        { rotulo: 'Quero alterar ou cancelar', resposta: 'Enquanto a doação não tiver sido coletada, você pode alterá-la ou cancelá-la em "Meu histórico", pelo botão da própria doação.' },
-        { rotulo: 'Minha doação não foi confirmada', resposta: 'A confirmação pode levar até 24 horas. Passando disso, vale conferir se os dados foram preenchidos corretamente em "Meu histórico".' }
-      ]
-    },
-    'OUTRAS DÚVIDAS': {
-      saudacao: 'Claro, pode perguntar! Escolha um tema ou escreva sua dúvida.',
-      opcoes: [
-        { rotulo: 'Preciso me cadastrar?', resposta: 'Para doar e acompanhar o histórico, sim. O cadastro é gratuito e leva poucos minutos, na página "Cadastro".' },
-        { rotulo: 'Meus dados estão seguros?', resposta: 'Usamos seus dados apenas para operar as doações e não os compartilhamos para outros fins.' },
-        { rotulo: 'Quem é a Oikos?', resposta: 'A Oikos conecta quem quer doar a quem precisa. Feito de gente, para gente.' }
-      ]
-    }
-  };
-
-  /* Respostas para texto livre: palavras-chave (sem acento) → resposta */
-  var PALAVRAS = [
-    { chaves: ['obrigad', 'valeu', 'brigad'], resposta: 'Por nada! Fico feliz em ajudar. 💜' },
-    { chaves: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite'], resposta: 'Olá! Como posso ajudar? Você pode escolher uma das opções abaixo.' },
-    { chaves: ['cadastr', 'conta', 'login', 'senha'], resposta: 'Para criar sua conta, acesse "Cadastro" no menu. Se esqueceu a senha, use "Esqueci minha senha" na tela de entrada.' },
-    { chaves: ['status', 'historico', 'acompanh', 'onde esta'], resposta: 'Você acompanha suas doações em "Meu histórico", no menu do site.' },
-    { chaves: ['cancel', 'alterar', 'mudar', 'trocar'], resposta: 'Enquanto a doação não tiver sido coletada, dá para alterar ou cancelar em "Meu histórico".' },
-    { chaves: ['doar', 'doacao', 'doar'], resposta: 'Para doar, entre em "Doar", escolha o que quer doar e confirme os dados. Posso explicar algum passo?' },
-    { chaves: ['entrega', 'retirada', 'coleta'], resposta: 'Você pode levar a um ponto de coleta ou combinar a retirada, conforme sua região.' }
-  ];
-
-  /* ---------- UTILITÁRIOS ---------- */
-  function semAcento(t) { return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); }
-  function hora() { return new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' }); }
-  function gerarProtocolo() {
-    var d = new Date(), p = function (n) { return String(n).padStart(2, '0'); };
-    return 'OIK-' + d.getFullYear() + p(d.getMonth() + 1) + p(d.getDate()) + '-' + Math.floor(1000 + Math.random() * 9000);
-  }
-  function rolar() { msgs.scrollTop = msgs.scrollHeight; }
-
-  function addMsg(quem, texto) {
-    var linha = document.createElement('div');
-    linha.className = 'flex ' + (quem === 'user' ? 'justify-end' : 'justify-start');
-    var balao = document.createElement('div');
-    balao.className = 'max-w-[85%] rounded-2xl px-4 py-2 ' +
-      (quem === 'user' ? 'bg-roxo text-white rounded-br-sm' : 'bg-white border border-contorno rounded-bl-sm');
-    var p = document.createElement('p'); p.textContent = texto;
-    var h = document.createElement('span');
-    h.className = 'block text-[10px] mt-1 opacity-60'; h.textContent = hora();
-    balao.appendChild(p); balao.appendChild(h); linha.appendChild(balao); msgs.appendChild(linha);
-    rolar(); return linha;
-  }
-
-  /* a atendente "digita" por um instante antes de responder */
-  function atendenteDiz(texto, depois) {
-    quick.innerHTML = '';
-    var dig = document.createElement('div');
-    dig.className = 'text-xs opacity-60'; dig.textContent = 'Ana está digitando…';
-    msgs.appendChild(dig); rolar();
-    var t = setTimeout(function () {
-      if (dig.parentNode) dig.parentNode.removeChild(dig);
-      if (encerrado) return;
-      addMsg('bot', texto);
-      if (depois) depois();
-    }, 600 + Math.min(texto.length * 8, 900));
-    timers.push(t);
-  }
-
-  function botoesRapidos(lista) {
-    quick.innerHTML = '';
-    lista.forEach(function (o) {
-      var b = document.createElement('button');
-      b.type = 'button'; b.textContent = o.rotulo;
-      b.className = 'text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 bg-white hover:bg-lavanda';
-      b.addEventListener('click', function () { if (!encerrado) { addMsg('user', o.rotulo); o.acao(); } });
-      quick.appendChild(b);
-    });
-  }
-
-  /* ---------- FLUXO ---------- */
-  function menuPrincipal() {
-    var t = TOPICOS[assuntoAtual];
-    botoesRapidos(t.opcoes.map(function (op) {
-      return { rotulo: op.rotulo, acao: function () { responderOpcao(op); } };
-    }));
-  }
-  function responderOpcao(op) {
-    atendenteDiz(op.resposta, function () {
-      atendenteDiz('Isso resolveu sua dúvida?', function () {
-        botoesRapidos([
-          { rotulo: 'Sim, resolveu', acao: function () { atendenteDiz('Que bom! Posso ajudar em mais alguma coisa?', menuPrincipal); } },
-          { rotulo: 'Não, preciso de mais ajuda', acao: encaminhar }
-        ]);
-      });
-    });
-  }
-  function encaminhar() {
-    atendenteDiz('Sem problemas. Registrei o seu atendimento com o protocolo ' + protocolo +
-      '. Nossa equipe retorna em até 2 dias úteis (simulação).', function () {
-      atendenteDiz('Quer perguntar mais alguma coisa enquanto isso?', menuPrincipal);
-    });
-  }
-  function responderTexto(texto) {
-    var t = semAcento(texto);
-    if (/\b(humano|atendente|pessoa|gente de verdade)\b/.test(t)) return encaminhar();
-    for (var i = 0; i < PALAVRAS.length; i++) {
-      for (var j = 0; j < PALAVRAS[i].chaves.length; j++) {
-        var c = PALAVRAS[i].chaves[j];
-        var bate = c.length <= 3 ? new RegExp('\\b' + c + '\\b').test(t) : t.indexOf(c) !== -1;
-        if (bate) return atendenteDiz(PALAVRAS[i].resposta, menuPrincipal);
-      }
-    }
-    atendenteDiz('Não tenho certeza se entendi. Escolha uma das opções abaixo ou digite "atendente" para falar com a nossa equipe.', menuPrincipal);
-  }
-
-  function iniciar(assunto) {
-    assuntoAtual = assunto; protocolo = gerarProtocolo(); encerrado = false;
-    msgs.innerHTML = ''; quick.innerHTML = '';
-    tituloAssunto.textContent = assunto;
-    assuntos.hidden = true; sub.hidden = true; chat.hidden = false; aviso.hidden = false;
-    input.disabled = false; form.querySelector('button').disabled = false;
-    addMsg('bot', 'Olá! Eu sou a Ana, da Oikos. Seu protocolo é ' + protocolo + '.');
-    atendenteDiz(TOPICOS[assunto].saudacao, menuPrincipal);
-    input.focus();
-  }
-  function voltar() {
-    timers.forEach(clearTimeout); timers = []; encerrado = false;
-    chat.hidden = true; aviso.hidden = true; assuntos.hidden = false; sub.hidden = false;
-  }
-  function encerrar() {
-    if (encerrado) return;
-    timers.forEach(clearTimeout); timers = [];
-    encerrado = true; quick.innerHTML = '';
-    addMsg('bot', 'Atendimento encerrado. Guarde seu protocolo: ' + protocolo + '. Obrigada por falar com a Oikos! 💜');
-    input.disabled = true; form.querySelector('button').disabled = true;
-    botoesRapidos([{ rotulo: 'Novo atendimento', acao: voltar }]);
-    /* botão "Novo atendimento" precisa funcionar mesmo encerrado */
-    quick.firstChild.onclick = voltar;
-  }
-
-  /* ---------- EVENTOS ---------- */
-  assuntos.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-assunto]');
-    if (b) iniciar(b.getAttribute('data-assunto'));
-  });
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    var texto = input.value.trim();
-    if (!texto || encerrado) return;
-    input.value = ''; addMsg('user', texto); responderTexto(texto);
-  });
-  $('chat-trocar').addEventListener('click', voltar);
-  $('chat-encerrar').addEventListener('click', encerrar);
-})();
-</script>
-  </main>
-  <!-- RODAPÉ (igual em todas as páginas) -->
-  <footer class="papel-rodape mt-16 pt-16 pb-5">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3">
-        <div class="font-titulo text-roxo">
-          <p class="text-5xl leading-none">oikos</p>
-          <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
-          <nav aria-label="Rodapé" class="mt-3 flex flex-col text-sm tracking-widest text-contorno">
-            <a class="hover:text-lilas" href="../home/index.html">Home</a><a class="hover:text-lilas" href="../cadastro/index.html">Cadastro</a><a class="hover:text-lilas" href="../instruções/index.html">Instruções</a>
-          </nav>
+        <!--escolha do assunto-->
+        <div id="suporte-assuntos" class="space-y-14">
+          <button
+            data-assunto="AJUDA PARA DOAR"
+            class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda"
+          >
+            AJUDA PARA DOAR</button
+          ><button
+            data-assunto="AJUDA COM MINHA DOAÇÃO"
+            class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda"
+          >
+            AJUDA COM MINHA DOAÇÃO</button
+          ><button
+            data-assunto="OUTRAS DÚVIDAS"
+            class="w-full bg-creme border border-contorno rounded-xl shadow-carta py-8 font-titulo text-lg text-roxo hover:bg-lavanda"
+          >
+            OUTRAS DÚVIDAS
+          </button>
         </div>
-        <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg">Entrar em Contato</a>
+
+        <!--atendimento (chat simulado)-->
+        <div
+          id="chat"
+          hidden
+          class="text-left bg-creme border border-contorno rounded-2xl shadow-carta overflow-hidden"
+        >
+          <div
+            class="flex items-center justify-between gap-3 px-4 py-3 border-b border-contorno bg-lavanda"
+          >
+            <div>
+              <p class="font-titulo text-roxo leading-tight">
+                Ana · Atendimento Oikos
+              </p>
+              <p class="text-xs">
+                <span
+                  class="inline-block w-2 h-2 rounded-full bg-green-500 align-middle"
+                ></span>
+                online · <span id="chat-assunto"></span>
+              </p>
+            </div>
+            <div class="flex gap-2">
+              <button
+                id="chat-trocar"
+                type="button"
+                class="text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 hover:bg-creme"
+              >
+                Trocar assunto
+              </button>
+              <button
+                id="chat-encerrar"
+                type="button"
+                class="text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 hover:bg-creme"
+              >
+                Encerrar
+              </button>
+            </div>
+          </div>
+
+          <div
+            id="chat-msgs"
+            role="log"
+            aria-live="polite"
+            aria-label="Mensagens do atendimento"
+            class="h-[380px] overflow-y-auto px-4 py-4 space-y-3 text-sm"
+          ></div>
+
+          <div id="chat-quick" class="px-4 pb-3 flex flex-wrap gap-2"></div>
+
+          <form
+            id="chat-form"
+            autocomplete="off"
+            class="flex gap-2 border-t border-contorno p-3"
+          >
+            <label for="chat-input" class="sr-only">Digite sua mensagem</label>
+            <input
+              id="chat-input"
+              type="text"
+              maxlength="300"
+              placeholder="Digite sua mensagem…"
+              class="flex-1 border border-contorno rounded-full px-4 py-2 text-sm bg-white"
+            />
+            <button
+              type="submit"
+              class="font-titulo text-sm bg-roxo text-white rounded-full px-5 py-2 hover:opacity-90"
+            >
+              Enviar
+            </button>
+          </form>
+        </div>
+
+        <p id="chat-aviso" hidden class="mt-4 text-[11px] text-contorno/80">
+          Atendimento demonstrativo: as respostas são simuladas e nenhuma
+          mensagem é enviada a ninguém.
+        </p>
+      </section>
+
+      <script>
+        /* ATENDIMENTO SIMULADO*/
+        (function () {
+          var $ = function (id) {
+            return document.getElementById(id);
+          };
+          var assuntos = $('suporte-assuntos'),
+            chat = $('chat'),
+            msgs = $('chat-msgs'),
+            quick = $('chat-quick'),
+            form = $('chat-form'),
+            input = $('chat-input'),
+            tituloAssunto = $('chat-assunto'),
+            sub = $('suporte-sub'),
+            aviso = $('chat-aviso');
+          if (!assuntos || !chat) return;
+
+          var assuntoAtual = '',
+            protocolo = '',
+            encerrado = false,
+            timers = [];
+
+          /* ---------- CONTEÚDO DO ATENDIMENTO---------- */
+          var TOPICOS = {
+            'AJUDA PARA DOAR': {
+              saudacao:
+                'Que bom ter você aqui! Posso te ajudar a doar. Escolha uma opção ou escreva sua dúvida.',
+              opcoes: [
+                {
+                  rotulo: 'Como faço uma doação?',
+                  resposta:
+                    'É simples: 1) entre em "Doar"; 2) escolha o que quer doar; 3) confirme os dados e finalize. Você precisa estar cadastrado(a) para acompanhar tudo depois em "Meu histórico".',
+                },
+                {
+                  rotulo: 'O que posso doar?',
+                  resposta:
+                    'Aceitamos itens em bom estado, como roupas, alimentos não perecíveis, livros e itens de higiene. Em "Doar" você vê a lista completa e o que cada campanha está precisando.',
+                },
+                {
+                  rotulo: 'Como entrego a doação?',
+                  resposta:
+                    'Depois de finalizar, você escolhe entre levar a um ponto de coleta ou combinar a retirada, conforme a disponibilidade da sua região.',
+                },
+              ],
+            },
+            'AJUDA COM MINHA DOAÇÃO': {
+              saudacao:
+                'Vamos ver sua doação! O que aconteceu? Escolha uma opção ou me conte com suas palavras.',
+              opcoes: [
+                {
+                  rotulo: 'Onde vejo o status?',
+                  resposta:
+                    'Acesse "Meu histórico": lá aparecem todas as suas doações e o andamento de cada uma (recebida, em separação, entregue).',
+                },
+                {
+                  rotulo: 'Quero alterar ou cancelar',
+                  resposta:
+                    'Enquanto a doação não tiver sido coletada, você pode alterá-la ou cancelá-la em "Meu histórico", pelo botão da própria doação.',
+                },
+                {
+                  rotulo: 'Minha doação não foi confirmada',
+                  resposta:
+                    'A confirmação pode levar até 24 horas. Passando disso, vale conferir se os dados foram preenchidos corretamente em "Meu histórico".',
+                },
+              ],
+            },
+            'OUTRAS DÚVIDAS': {
+              saudacao:
+                'Claro, pode perguntar! Escolha um tema ou escreva sua dúvida.',
+              opcoes: [
+                {
+                  rotulo: 'Preciso me cadastrar?',
+                  resposta:
+                    'Para doar e acompanhar o histórico, sim. O cadastro é gratuito e leva poucos minutos, na página "Cadastro".',
+                },
+                {
+                  rotulo: 'Meus dados estão seguros?',
+                  resposta:
+                    'Usamos seus dados apenas para operar as doações e não os compartilhamos para outros fins.',
+                },
+                {
+                  rotulo: 'Quem é a Oikos?',
+                  resposta:
+                    'A Oikos conecta quem quer doar a quem precisa. Feito de gente, para gente.',
+                },
+              ],
+            },
+          };
+
+          /* Respostas para texto livre: palavras-chave (sem acento) → resposta */
+          var PALAVRAS = [
+            {
+              chaves: ['obrigad', 'valeu', 'brigad'],
+              resposta: 'Por nada! Fico feliz em ajudar. 💜',
+            },
+            {
+              chaves: ['oi', 'ola', 'bom dia', 'boa tarde', 'boa noite'],
+              resposta:
+                'Olá! Como posso ajudar? Você pode escolher uma das opções abaixo.',
+            },
+            {
+              chaves: ['cadastr', 'conta', 'login', 'senha'],
+              resposta:
+                'Para criar sua conta, acesse "Cadastro" no menu. Se esqueceu a senha, use "Esqueci minha senha" na tela de entrada.',
+            },
+            {
+              chaves: ['status', 'historico', 'acompanh', 'onde esta'],
+              resposta:
+                'Você acompanha suas doações em "Meu histórico", no menu do site.',
+            },
+            {
+              chaves: ['cancel', 'alterar', 'mudar', 'trocar'],
+              resposta:
+                'Enquanto a doação não tiver sido coletada, dá para alterar ou cancelar em "Meu histórico".',
+            },
+            {
+              chaves: ['doar', 'doacao', 'doar'],
+              resposta:
+                'Para doar, entre em "Doar", escolha o que quer doar e confirme os dados. Posso explicar algum passo?',
+            },
+            {
+              chaves: ['entrega', 'retirada', 'coleta'],
+              resposta:
+                'Você pode levar a um ponto de coleta ou combinar a retirada, conforme sua região.',
+            },
+          ];
+
+          /* ---------- UTILITÁRIOS ---------- */
+          function semAcento(t) {
+            return t.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '');
+          }
+          function hora() {
+            return new Date().toLocaleTimeString('pt-BR', {
+              hour: '2-digit',
+              minute: '2-digit',
+            });
+          }
+          function gerarProtocolo() {
+            var d = new Date(),
+              p = function (n) {
+                return String(n).padStart(2, '0');
+              };
+            return (
+              'OIK-' +
+              d.getFullYear() +
+              p(d.getMonth() + 1) +
+              p(d.getDate()) +
+              '-' +
+              Math.floor(1000 + Math.random() * 9000)
+            );
+          }
+          function rolar() {
+            msgs.scrollTop = msgs.scrollHeight;
+          }
+
+          function addMsg(quem, texto) {
+            var linha = document.createElement('div');
+            linha.className =
+              'flex ' + (quem === 'user' ? 'justify-end' : 'justify-start');
+            var balao = document.createElement('div');
+            balao.className =
+              'max-w-[85%] rounded-2xl px-4 py-2 ' +
+              (quem === 'user'
+                ? 'bg-roxo text-white rounded-br-sm'
+                : 'bg-white border border-contorno rounded-bl-sm');
+            var p = document.createElement('p');
+            p.textContent = texto;
+            var h = document.createElement('span');
+            h.className = 'block text-[10px] mt-1 opacity-60';
+            h.textContent = hora();
+            balao.appendChild(p);
+            balao.appendChild(h);
+            linha.appendChild(balao);
+            msgs.appendChild(linha);
+            rolar();
+            return linha;
+          }
+
+          /* a atendente "digita" por um instante antes de responder */
+          function atendenteDiz(texto, depois) {
+            quick.innerHTML = '';
+            var dig = document.createElement('div');
+            dig.className = 'text-xs opacity-60';
+            dig.textContent = 'Ana está digitando…';
+            msgs.appendChild(dig);
+            rolar();
+            var t = setTimeout(
+              function () {
+                if (dig.parentNode) dig.parentNode.removeChild(dig);
+                if (encerrado) return;
+                addMsg('bot', texto);
+                if (depois) depois();
+              },
+              600 + Math.min(texto.length * 8, 900),
+            );
+            timers.push(t);
+          }
+
+          function botoesRapidos(lista) {
+            quick.innerHTML = '';
+            lista.forEach(function (o) {
+              var b = document.createElement('button');
+              b.type = 'button';
+              b.textContent = o.rotulo;
+              b.className =
+                'text-xs font-titulo border border-roxo text-roxo rounded-full px-3 py-1 bg-white hover:bg-lavanda';
+              b.addEventListener('click', function () {
+                if (!encerrado) {
+                  addMsg('user', o.rotulo);
+                  o.acao();
+                }
+              });
+              quick.appendChild(b);
+            });
+          }
+
+          /* ---------- FLUXO ---------- */
+          function menuPrincipal() {
+            var t = TOPICOS[assuntoAtual];
+            botoesRapidos(
+              t.opcoes.map(function (op) {
+                return {
+                  rotulo: op.rotulo,
+                  acao: function () {
+                    responderOpcao(op);
+                  },
+                };
+              }),
+            );
+          }
+          function responderOpcao(op) {
+            atendenteDiz(op.resposta, function () {
+              atendenteDiz('Isso resolveu sua dúvida?', function () {
+                botoesRapidos([
+                  {
+                    rotulo: 'Sim, resolveu',
+                    acao: function () {
+                      atendenteDiz(
+                        'Que bom! Posso ajudar em mais alguma coisa?',
+                        menuPrincipal,
+                      );
+                    },
+                  },
+                  { rotulo: 'Não, preciso de mais ajuda', acao: encaminhar },
+                ]);
+              });
+            });
+          }
+          function encaminhar() {
+            atendenteDiz(
+              'Sem problemas. Registrei o seu atendimento com o protocolo ' +
+                protocolo +
+                '. Nossa equipe retorna em até 2 dias úteis (simulação).',
+              function () {
+                atendenteDiz(
+                  'Quer perguntar mais alguma coisa enquanto isso?',
+                  menuPrincipal,
+                );
+              },
+            );
+          }
+          function responderTexto(texto) {
+            var t = semAcento(texto);
+            if (/\b(humano|atendente|pessoa|gente de verdade)\b/.test(t))
+              return encaminhar();
+            for (var i = 0; i < PALAVRAS.length; i++) {
+              for (var j = 0; j < PALAVRAS[i].chaves.length; j++) {
+                var c = PALAVRAS[i].chaves[j];
+                var bate =
+                  c.length <= 3
+                    ? new RegExp('\\b' + c + '\\b').test(t)
+                    : t.indexOf(c) !== -1;
+                if (bate)
+                  return atendenteDiz(PALAVRAS[i].resposta, menuPrincipal);
+              }
+            }
+            atendenteDiz(
+              'Não tenho certeza se entendi. Escolha uma das opções abaixo ou digite "atendente" para falar com a nossa equipe.',
+              menuPrincipal,
+            );
+          }
+
+          function iniciar(assunto) {
+            assuntoAtual = assunto;
+            protocolo = gerarProtocolo();
+            encerrado = false;
+            msgs.innerHTML = '';
+            quick.innerHTML = '';
+            tituloAssunto.textContent = assunto;
+            assuntos.hidden = true;
+            sub.hidden = true;
+            chat.hidden = false;
+            aviso.hidden = false;
+            input.disabled = false;
+            form.querySelector('button').disabled = false;
+            addMsg(
+              'bot',
+              'Olá! Eu sou a Ana, da Oikos. Seu protocolo é ' + protocolo + '.',
+            );
+            atendenteDiz(TOPICOS[assunto].saudacao, menuPrincipal);
+            input.focus();
+          }
+          function voltar() {
+            timers.forEach(clearTimeout);
+            timers = [];
+            encerrado = false;
+            chat.hidden = true;
+            aviso.hidden = true;
+            assuntos.hidden = false;
+            sub.hidden = false;
+          }
+          function encerrar() {
+            if (encerrado) return;
+            timers.forEach(clearTimeout);
+            timers = [];
+            encerrado = true;
+            quick.innerHTML = '';
+            addMsg(
+              'bot',
+              'Atendimento encerrado. Guarde seu protocolo: ' +
+                protocolo +
+                '. Obrigada por falar com a Oikos! 💜',
+            );
+            input.disabled = true;
+            form.querySelector('button').disabled = true;
+            botoesRapidos([{ rotulo: 'Novo atendimento', acao: voltar }]);
+            /* botão "Novo atendimento" precisa funcionar mesmo encerrado */
+            quick.firstChild.onclick = voltar;
+          }
+
+          /* ---------- EVENTOS ---------- */
+          assuntos.addEventListener('click', function (e) {
+            var b = e.target.closest('[data-assunto]');
+            if (b) iniciar(b.getAttribute('data-assunto'));
+          });
+          form.addEventListener('submit', function (e) {
+            e.preventDefault();
+            var texto = input.value.trim();
+            if (!texto || encerrado) return;
+            input.value = '';
+            addMsg('user', texto);
+            responderTexto(texto);
+          });
+          $('chat-trocar').addEventListener('click', voltar);
+          $('chat-encerrar').addEventListener('click', encerrar);
+        })();
+      </script>
+    </main>
+    <!--RODAPÉ-->
+    <footer class="papel-rodape mt-16 pt-16 pb-5">
+      <div class="max-w-6xl mx-auto px-5">
+        <div
+          class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3"
+        >
+          <div class="font-titulo text-roxo">
+            <p class="text-5xl leading-none">oikos</p>
+            <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
+            <nav
+              aria-label="Rodapé"
+              class="mt-3 flex flex-col text-sm tracking-widest text-contorno"
+            >
+              <a class="hover:text-lilas" href="../home/index.html">Home</a
+              ><a class="hover:text-lilas" href="../cadastro/index.html"
+                >Cadastro</a
+              ><a class="hover:text-lilas" href="../instruções/index.html"
+                >Instruções</a
+              >
+            </nav>
+          </div>
+          <a
+            href="../suporte/index.html"
+            class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg"
+            >Entrar em Contato</a
+          >
+        </div>
+        <p class="mt-4 text-[11px] text-contorno/80">
+          © 2026 Oikos. todos os direitos reservados. Feito com amor para
+          transformar vidas
+        </p>
       </div>
-      <p class="mt-4 text-[11px] text-contorno/80">© 2026 Oikos. todos os direitos reservados. Feito com amor para transformar vidas</p>
-    </div>
-  </footer>
-</body>
+    </footer>
+  </body>
 </html>

@@ -1,65 +1,304 @@
 <!doctype html>
 <html lang="pt-BR">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cadastro · Oikos</title>
-  <link href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script src="script.js"></script>
-  <link rel="stylesheet" href="style.css">
-</head>
-<body data-pagina="cadastro" class="font-corpo text-contorno min-h-screen flex flex-col">
-  <!-- CABEÇALHO E MENU (iguais em todas as páginas) -->
-  <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
-    <div class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4">
-      <a href="../home/index.html" aria-label="Oikos, página inicial" class="shrink-0 block"><img src="img/logo-oikos.webp" alt="Oikos" width="352" height="202" class="h-24 w-auto -my-6 -ml-5 max-w-none"></a>
-      <nav aria-label="Principal" class="hidden lg:flex gap-7 font-titulo tracking-widest"><a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a></nav>
-      <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight">Entrar em Contato</a>
-      <button id="abrir-menu" class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo" aria-expanded="false" aria-controls="menu-movel">Menu</button>
-    </div>
-    <nav id="menu-movel" aria-label="Principal (celular)" class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg">
-      <a href="../home/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Home</a><a href="../cadastro/index.html" aria-current="page" class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas">Cadastro</a><a href="../instruções/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Instruções</a><a href="../doações/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doações</a><a href="../doar/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Doar</a><a href="../histórico/index.html" class="py-1 border-b-[3px] hover:text-lilas border-transparent">Meu histórico</a><a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1">Entrar em Contato</a>
-    </nav>
-  </header>
-  <main class="flex-1">
-
-<section class="max-w-4xl mx-auto px-5 py-14">
-  <p class="inline-block bg-limao border border-contorno rounded-full shadow-carta px-4 py-1 text-[10px] font-bold">DOE CONOSCO</p>
-  <h1 class="text-4xl mt-4">Crie sua conta.</h1>
-  <p class="text-xs font-semibold mt-2 mb-8">Faça parte da comunidade e transforme generosidade em realidade.</p>
-  <form id="cadastro" class="bg-creme border border-contorno rounded-2xl shadow-carta px-5 md:px-8 pt-6">
-    <h2 class="text-xl text-roxo">Seus dados</h2><p class="text-xs mb-5">Preencha as informações abaixo para começar.</p>
-    <div class="grid md:grid-cols-2 gap-x-14 gap-y-5">
-      <div><label for="nome" class="font-titulo text-roxo">Nome:</label><input id="nome" type="text" placeholder="Inserir nome completo" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required autocomplete="name"></div>
-      <div><label for="email" class="font-titulo text-roxo">E-mail:</label><input id="email" type="email" placeholder="Inserir e-mail" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required autocomplete="email"></div>
-      <div><div><label for="telefone" class="font-titulo text-roxo">Telefone:</label><input id="telefone" type="tel" placeholder="Ex: +99(88)123456789" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required autocomplete="tel"></div><button type="button" id="enviar" class="mt-3 border border-roxo rounded-lg px-5 py-1.5 text-xs font-semibold text-roxo bg-creme hover:bg-lavanda">Enviar Código</button></div>
-      <div><label for="cpf" class="font-titulo text-roxo">CPF:</label><input id="cpf" type="text" placeholder="Inserir CPF (apenas números)" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required inputmode="numeric" pattern="[0-9]{{11}}" maxlength="11" title="11 números"></div>
-      <div><div><label for="senha" class="font-titulo text-roxo">Senha:</label><input id="senha" type="password" placeholder="Inserir senha" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required autocomplete="new-password" minlength="8" pattern="(?=.*[A-Z])(?=.*[^A-Za-z0-9\s])\S{{8,}}" title="Mínimo de 8 caracteres, com letra maiúscula, caractere especial e sem espaços"></div>
-        <p class="text-[11px] font-semibold mt-2">Lembre-se!<br>Senha de 8 dígitos com:<br>Letra maiúscula;<br>Caractere especial;<br>Sem espaços.</p></div>
-      <div><div><label for="codigo" class="font-titulo text-roxo">Código:</label><input id="codigo" type="text" placeholder="Código de 6 dígitos enviado ao número indicado" class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo" required inputmode="numeric" pattern="[0-9]{{6}}" maxlength="6"></div><button type="button" id="verificar" class="mt-3 border border-roxo rounded-lg px-5 py-1.5 text-xs font-semibold text-roxo bg-creme hover:bg-lavanda">Verificar Código</button></div>
-    </div>
-    <p id="status" role="status" class="text-center text-sm text-roxo font-semibold min-h-6 mt-4"></p>
-    <button class="block w-full max-w-xs mx-auto bg-roxo text-white rounded-lg py-2 text-xs font-semibold">AVANÇAR</button>
-    <div class="flex justify-around gap-3 pt-6 -mb-4"><button type="button" data-doc="Politica de privacidade" class="bg-limao border border-contorno rounded-lg shadow-carta px-6 py-2 text-xs font-semibold">Politica de privacidade</button><button type="button" data-doc="Termos de uso" class="bg-limao border border-contorno rounded-lg shadow-carta px-6 py-2 text-xs font-semibold">Termos de uso</button></div>
-  </form>
-</section>
-  </main>
-  <!-- RODAPÉ (igual em todas as páginas) -->
-  <footer class="papel-rodape mt-auto pt-16 pb-5">
-    <div class="max-w-6xl mx-auto px-5">
-      <div class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3">
-        <div class="font-titulo text-roxo">
-          <p class="text-5xl leading-none">oikos</p>
-          <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
-          <nav aria-label="Rodapé" class="mt-3 flex flex-col text-sm tracking-widest text-contorno">
-            <a class="hover:text-lilas" href="../home/index.html">Home</a><a class="hover:text-lilas" href="../cadastro/index.html">Cadastro</a><a class="hover:text-lilas" href="../instruções/index.html">Instruções</a>
-          </nav>
-        </div>
-        <a href="../suporte/index.html" class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg">Entrar em Contato</a>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Cadastro · Oikos</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Akaya+Kanadaka&family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body
+    data-pagina="cadastro"
+    class="font-corpo text-contorno min-h-screen flex flex-col"
+  >
+  <!--CABEÇALHO-->
+    <header class="papel-topo h-[130px] md:h-[150px] -mb-[24px]">
+      <div
+        class="max-w-6xl mx-auto px-5 pt-6 flex items-center justify-between gap-4"
+      >
+        <a
+          href="../home/index.html"
+          aria-label="Oikos, página inicial"
+          class="shrink-0 block"
+        >
+          <img
+            src="img/logo-oikos.webp"
+            alt="Oikos"
+            width="352"
+            height="202"
+            class="h-24 w-auto -my-6 -ml-5 max-w-none"
+          />
+        </a>
+        <nav
+          aria-label="Principal"
+          class="hidden lg:flex gap-7 font-titulo tracking-widest"
+        >
+          <a
+            href="../home/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Home</a
+          >
+          <a
+            href="../cadastro/index.html"
+            aria-current="page"
+            class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas"
+            >Cadastro</a
+          >
+          <a
+            href="../instruções/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Instruções</a
+          >
+          <a
+            href="../doações/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doações</a
+          ><a
+            href="../doar/index.html"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Doar</a
+          ><a
+            href="../histórico/"
+            class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+            >Meu histórico</a
+          >
+        </nav>
+        <a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda hidden lg:block w-32 py-1 text-sm leading-tight"
+          >Entrar em Contato</a
+        >
+        <button
+          id="abrir-menu"
+          class="lg:hidden font-titulo border border-roxo rounded-full px-5 py-1 text-roxo"
+          aria-expanded="false"
+          aria-controls="menu-movel"
+        >
+          Menu
+        </button>
       </div>
-      <p class="mt-4 text-[11px] text-contorno/80">© 2026 Oikos. todos os direitos reservados. Feito com amor para transformar vidas</p>
-    </div>
-  </footer>
-</body>
+      <nav
+        id="menu-movel"
+        aria-label="Principal (celular)"
+        class="hidden lg:hidden absolute inset-x-4 top-20 bg-creme border-2 border-contorno rounded-2xl shadow-carta p-5 flex-col items-center gap-3 font-titulo text-lg"
+      >
+        <a
+          href="../home/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Home</a
+        ><a
+          href="../cadastro/index.html"
+          aria-current="page"
+          class="py-1 border-b-[3px] hover:text-lilas text-lilas border-lilas"
+          >Cadastro</a
+        ><a
+          href="../instruções/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Instruções</a
+        ><a
+          href="../doações/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doações</a
+        ><a
+          href="../doar/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Doar</a
+        ><a
+          href="../histórico/index.html"
+          class="py-1 border-b-[3px] hover:text-lilas border-transparent"
+          >Meu histórico</a
+        ><a
+          href="../suporte/index.html"
+          class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1"
+          >Entrar em Contato</a
+        >
+      </nav>
+    </header>
+    <main class="flex-1">
+      <section class="max-w-4xl mx-auto px-5 py-14">
+        <p
+          class="inline-block bg-limao border border-contorno rounded-full shadow-carta px-4 py-1 text-[10px] font-bold"
+        >
+          DOE CONOSCO
+        </p>
+        <h1 class="text-4xl mt-4">Crie sua conta.</h1>
+        <p class="text-xs font-semibold mt-2 mb-8">
+          Faça parte da comunidade e transforme generosidade em realidade.
+        </p>
+        <form
+          id="cadastro"
+          class="bg-creme border border-contorno rounded-2xl shadow-carta px-5 md:px-8 pt-6"
+        >
+          <h2 class="text-xl text-roxo">Seus dados</h2>
+          <p class="text-xs mb-5">
+            Preencha as informações abaixo para começar.
+          </p>
+          <div class="grid md:grid-cols-2 gap-x-14 gap-y-5">
+            <div>
+              <label for="nome" class="font-titulo text-roxo">Nome:</label
+              ><input
+                id="nome"
+                type="text"
+                placeholder="Inserir nome completo"
+                class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                required
+                autocomplete="name"
+              />
+            </div>
+            <div>
+              <label for="email" class="font-titulo text-roxo">E-mail:</label
+              ><input
+                id="email"
+                type="email"
+                placeholder="Inserir e-mail"
+                class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                required
+                autocomplete="email"
+              />
+            </div>
+            <div>
+              <div>
+                <label for="telefone" class="font-titulo text-roxo"
+                  >Telefone:</label
+                ><input
+                  id="telefone"
+                  type="tel"
+                  placeholder="Ex: +99(88)123456789"
+                  class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                  required
+                  autocomplete="tel"
+                />
+              </div>
+              <button
+                type="button"
+                id="enviar"
+                class="mt-3 border border-roxo rounded-lg px-5 py-1.5 text-xs font-semibold text-roxo bg-creme hover:bg-lavanda"
+              >
+                Enviar Código
+              </button>
+            </div>
+            <div>
+              <label for="cpf" class="font-titulo text-roxo">CPF:</label
+              ><input
+                id="cpf"
+                type="text"
+                placeholder="Inserir CPF (apenas números)"
+                class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                required
+                inputmode="numeric"
+                pattern="[0-9]{{11}}"
+                maxlength="11"
+                title="11 números"
+              />
+            </div>
+            <div>
+              <div>
+                <label for="senha" class="font-titulo text-roxo">Senha:</label
+                ><input
+                  id="senha"
+                  type="password"
+                  placeholder="Inserir senha"
+                  class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                  required
+                  autocomplete="new-password"
+                  minlength="8"
+                  pattern="(?=.*[A-Z])(?=.*[^A-Za-z0-9\s])\S{{8,}}"
+                  title="Mínimo de 8 caracteres, com letra maiúscula, caractere especial e sem espaços"
+                />
+              </div>
+              <p class="text-[11px] font-semibold mt-2">
+                Lembre-se!<br />Senha de 8 dígitos com:<br />Letra maiúscula;<br />Caractere
+                especial;<br />Sem espaços.
+              </p>
+            </div>
+            <div>
+              <div>
+                <label for="codigo" class="font-titulo text-roxo">Código:</label
+                ><input
+                  id="codigo"
+                  type="text"
+                  placeholder="Código de 6 dígitos enviado ao número indicado"
+                  class="w-full bg-[#E0DAE6] border border-contorno rounded-lg px-3 py-2 text-xs mt-1 placeholder:text-roxo"
+                  required
+                  inputmode="numeric"
+                  pattern="[0-9]{{6}}"
+                  maxlength="6"
+                />
+              </div>
+              <button
+                type="button"
+                id="verificar"
+                class="mt-3 border border-roxo rounded-lg px-5 py-1.5 text-xs font-semibold text-roxo bg-creme hover:bg-lavanda"
+              >
+                Verificar Código
+              </button>
+            </div>
+          </div>
+          <p
+            id="status"
+            role="status"
+            class="text-center text-sm text-roxo font-semibold min-h-6 mt-4"
+          ></p>
+          <button
+            class="block w-full max-w-xs mx-auto bg-roxo text-white rounded-lg py-2 text-xs font-semibold"
+          >
+            AVANÇAR
+          </button>
+          <div class="flex justify-around gap-3 pt-6 -mb-4">
+            <button
+              type="button"
+              data-doc="Politica de privacidade"
+              class="bg-limao border border-contorno rounded-lg shadow-carta px-6 py-2 text-xs font-semibold"
+            >
+              Politica de privacidade</button
+            ><button
+              type="button"
+              data-doc="Termos de uso"
+              class="bg-limao border border-contorno rounded-lg shadow-carta px-6 py-2 text-xs font-semibold"
+            >
+              Termos de uso
+            </button>
+          </div>
+        </form>
+      </section>
+    </main>
+    <!--RODAPÉ-->
+    <footer class="papel-rodape mt-auto pt-16 pb-5">
+      <div class="max-w-6xl mx-auto px-5">
+        <div
+          class="flex flex-wrap items-center justify-between gap-6 border-b border-roxo/40 pb-3"
+        >
+          <div class="font-titulo text-roxo">
+            <p class="text-5xl leading-none">oikos</p>
+            <p class="font-corpo text-[10px]">Feito de gente, para gente.</p>
+            <nav
+              aria-label="Rodapé"
+              class="mt-3 flex flex-col text-sm tracking-widest text-contorno"
+            >
+              <a class="hover:text-lilas" href="../home/index.html">Home</a
+              ><a class="hover:text-lilas" href="../cadastro/index.html"
+                >Cadastro</a
+              ><a class="hover:text-lilas" href="../instruções/index.html"
+                >Instruções</a
+              >
+            </nav>
+          </div>
+          <a
+            href="../suporte/index.html"
+            class="font-titulo tracking-widest text-roxo text-center border border-roxo rounded-full shadow-[2px_3px_5px_rgba(79,37,117,.35)] hover:bg-lavanda px-6 py-1 text-lg"
+            >Entrar em Contato</a
+          >
+        </div>
+        <p class="mt-4 text-[11px] text-contorno/80">
+          © 2026 Oikos. todos os direitos reservados. Feito com amor para
+          transformar vidas
+        </p>
+      </div>
+    </footer>
+  </body>
 </html>
